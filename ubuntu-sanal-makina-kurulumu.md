@@ -26,9 +26,9 @@ Kurulumunuzun başarılı olduğunu teyit etmek için aşağıdaki komutu çalı
     
     virsh -c qemu:///system list
     
-    //Buna benzer bir sonuç almalısınız
-    Id Name                 State
-    ----------------------------------
+     //Buna benzer bir sonuç almalısınız
+     Id Name                 State
+     ----------------------------------
 
 Aşağıdaki gibi bir sonuç alıyorsanız bir şeyi yanlış yapmış olabilirsiniz (libvirtd grubuna kullanıcınızı ekledikten sonra sunucudan çıkıp giriş yapmamış olabilirsiniz, burada kritik olan  /var/run/libvirt/libvirt-sock dizinine yazma hakkınız olup olmadığı)
     
