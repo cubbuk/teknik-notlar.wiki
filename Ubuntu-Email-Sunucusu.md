@@ -1,5 +1,6 @@
 #Kendi email sunucunuzu kurmak
 Bu sayfada iki makaleden okuduğum bilgilere Türkçe'ye çevirerek, Ubuntu 14.04 sunucunda mail sunucusu nasıl kurulur bunu anlatmaya çalışacağım. Kullandığım iki makalenin linkleri için: [İlk Makale](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/) [İkinci Makale](http://www.krizna.com/ubuntu/setup-mail-server-ubuntu-14-04/) (1.makale yarım kalmış ama güzel bir özet içeriyor, sadece 2. makaleyi okuyarak da kurulum yapabilirsiniz)
+[Ubuntu Postfix Destek](https://help.ubuntu.com/community/Postfix)
 Email sunucusu için pek çok ayrı uygulamanın kurulup birbiriyle anlaşabilmesi gerekiyor. Bu parçaları tanıtmakla başlayalım:
 
 MUA: Mail User Agent: Son kullanıcının maillerini görmek için kullandığı uygulamardır. Thunderbird, Outlook örneklerden birkaçıdır.
