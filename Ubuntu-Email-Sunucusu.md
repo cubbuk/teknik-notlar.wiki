@@ -9,7 +9,10 @@ MTA: Mail Transfer Agent: Emailleri sunucular arası transfer eden esas uygulama
 MDA: Mail Delivery Agent. Email istemcinizle email sunucunuz arasındaki mailleri senkronize eden uygulama MDA'dir. Mail sunucunuzdan mailleri alıp kullanıcın posta kutusuna kaydeder. Bu işlem için en çok kullanılan iki protokol POP ve IMAP'dir. Burada MDA için Dovecot'ı kullanacağız. Postfix ve Dovecot bu wiki'de bilgilerini kullandığım makalede söylendiğine göre iyi bir ikili oluyor. 
 [1. Makale](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/)
 
-Bu noktada IMAP ve POP arasında ne fark var diye sorabilirsiniz: Kısaca söylemek gerekise IMAP daha iyi olan ve tavsiye edilen yöntemdir. Emaillerinizi birden fazla cihazdan kontrol etmek istediğinizde (ev bilgisayarınızdan, ofisten, telefonunuzdan) IMAP'ı kullanmanız gerekir. Bütün cihazlarınıza senkronizasyonu sağlayacaktır. POP3 ise sunucudan aldığı emailleri tek bir bilgisayara senkronize ettikten sonra ana sunucudan mailleri siler, bu sebeple başka bir istemciden maillerinizi kontrol ettiğinizde maillerinizi bulamayabilirsiniz. Bu sebeple IMAP çok daha kullanışlı ve etkili bir protokol.
+Bu noktada IMAP (Internet Message Access Protocol - İnternet Mesaj Erişim Protokolü) ve POP (Post Office Protocol - Ofis sonrası Protokolü) arasında ne fark var diye sorabilirsiniz: Kısaca söylemek gerekise IMAP daha iyi olan ve tavsiye edilen yöntemdir. Emaillerinizi birden fazla cihazdan kontrol etmek istediğinizde (ev bilgisayarınızdan, ofisten, telefonunuzdan) IMAP'ı kullanmanız gerekir. Bütün cihazlarınıza senkronizasyonu sağlayacaktır. POP3 ise sunucudan aldığı emailleri tek bir bilgisayara senkronize ettikten sonra ana sunucudan mailleri siler, bu sebeple başka bir istemciden maillerinizi kontrol ettiğinizde maillerinizi bulamayabilirsiniz. Bu sebeple IMAP çok daha kullanışlı ve etkili bir protokol. POP3'ün avantajı mailleri sildiği için sunucuda yer sorunu yaşanmaz.
+
+İnternet üzerinden email göndermek için kullanılan standard protokol SMTP'dir (Simple Mail Transfer Protocol - Basit Mail Transfer Protokolü).
+ 
 
 
 ***
@@ -133,3 +136,60 @@ Yükleme sırasında Evet, ve kendi domain adınızı kullanarak mail.domain.com
 
     sudo service postfix restart
     sudo service dovecot restart
+
+
+Şimdi SMTP-AUTH and smtp/pop3 port erişimlerini kontrol edeceğiz, aşağıdaki komutu yazıp alttaki sonucu almalısınız (quit yazıp Enter'a basarak çıkabilirsiniz):
+
+    telnet mail.krizna.com smtp
+    Trying 127.0.0.1...
+    Connected to localhost.
+    Escape character is '^]'.
+    220 mail.kriznaa.com ESMTP Postfix (Ubuntu)
+
+
+Şimdi `ehlo abc.com` (kendi domain isminizle denemelisiniz) komutunda aşağıdaki sonucu almalısınız. 
+    --------
+    250-STARTTLS
+    250-AUTH PLAIN LOGIN
+    250-AUTH=PLAIN LOGIN
+    ---------
+    250 DSN
+
+Eğer bu sonuçları görüyorsanız Postfix kurulumunuz tamamlanmıştır, tebrikler =)
+
+***
+
+**Dovecot Kurulumu**
+Aşağıdaki komut ile dovecot ve gereksinimlerini yükleyin.
+
+    sudo apt-get install dovecot-imapd dovecot-pop3d
+
+Şimdi mail kutusunu ayarlayacağız: `/etc/dovecot/conf.d/10-mail.conf` dosyasını açıp `mail_location = mbox:~/mail:INBOX=/var/mail/%u` satırını bulun. Bu satırı `mail_location = maildir:~/Maildir` ile değiştirin. Postfixi `Maildir` mail formatında ayarladığımız için `dovefix`in ayarlarında değişiklik yapmamız gerekiyor.
+
+`/etc/dovecot/conf.d/20-pop3.conf` dosyasında `pop3_uidl_format = %08Xu%08Xv` satırını bulun, bu satır yorumlanmış olmalı # işareti ile, # işaretini kaldırıp `pop3_uidl_format`'ını aktif hale getirmiş olun.
+
+Şimdi de `/etc/dovecot/conf.d/10-ssl.conf` dosyasında `ssl = yes` satırından # işaretini kaldıraradak SSL'i aktif hale getirin. 
+
+Şimdi dovecot'u restart ederek güncellemeleriniz aktive edin.
+
+    sudo service dovecot restart
+
+`telnet mail.abc.com 110` komutu ile pop3 ve imap portlarını kontrol edin. Aşağıdaki sonucu görmelisiniz:
+    telnet mail.abc.com 110
+   
+    Trying 127.0.0.1...
+    Connected to localhost.
+    Escape character is '^]'.
+    +OK Dovecot (Ubuntu) ready.
+
+Bunu 995,993,143 portları için de yapın veya `netstat -nl4` komutu ile dinlenen portları kontrol edin. 110 POP3'ün güvenli bağlantı olmadan dinlediği port, 995 güvenli bağlantı. 143 IMAP'in güvenli olmayan bağlantı ile dinlediği port, 993 ise güvenli olanı.
+
+Şimdi birkaç kullanıcı oluşturarak, Thunderbird veya kendi mail istemcinizi kullanarak mail sunucunu kontrol edebilirsiniz:
+
+    sudo useradd -m deneme -s /sbin/nologin
+    sudo passwd deneme
+
+
+![Kurulum](http://cdn.krizna.com/wp-content/uploads/2014/05/setup-mail-server-ubuntu-14-04-1.png)
+
+Şu anda buradan attığınzı mailler Gmail ve çoğu sunucu tarafından spam olarak gözükecektir. Ayrıca kendi sunucunuzda da hiçbir spam filtresi bulunmuyor. Spam filtresi eklemek için [bu linkte yazılanları uygulayınız](https://help.ubuntu.com/community/PostfixAmavisNew)
