@@ -56,3 +56,80 @@ Yükleme sırasında Postfix sizi bir ekranla karşılayacaktır, burada `Intern
 * Adres uzatmak için hangi karakteri kullanacağınızı soruyor, + ile devam edebilirsiniz. (Bu sembole göre tanımladığınız mail adresinde +'dan önce kullandığınız adrese mail atılacaktır, yani deneme+neyazarsanyaz@abc.com mailleri deneme@abc.com'a gönderilecektir, bu sayede aynı mail kutusuna birden fazla adresle ulaşabilirsiniz )
 * Hangi internet protokolleri kullanılsın diye soracak? `all` hepsi diyerek geçebilirsiniz.
 
+**Dovecot ve Postfix bağlantısı
+Biz yukarıda `mail-stack-delivery` paketini yükleyerek zaten Dovecot ve Postfix bağlantısını yaptık. Ama bu iki uygulamayı ayrı ayrı yüklediğinizde aşağıdaki bölümleri postfix'in konfigürasyon dosyası olan ` /etc/postfix/main.cf` dosyasına yüklemeniz gerekiyor. Postfix parametrelerini bu dosyası elle güncelleyerek veya `postconf` komutunu kullanarak değiştirebilirsiniz.
+Komut ile home_mailbox parametresini Maildir yapmak için (mail kutusu formatı default mbox, biz Maildir yapıyoruz): 
+    
+    sudo postconf -e 'home_mailbox = Maildir/'
+
+    Veya dosyayı açıp da parametreleri değiştirebilirsiniz.
+
+    home_mailbox = Maildir/
+    smtpd_sasl_type = dovecot
+    smtpd_sasl_path = private/auth
+    smtpd_sasl_local_domain =
+    smtpd_sasl_security_options = noanonymous
+    broken_sasl_auth_clients = yes
+    smtpd_sasl_auth_enable = yes
+    smtpd_recipient_restrictions = permit_sasl_authenticated,permit_mynetworks,reject_unauth_destination
+    smtp_tls_security_level = may
+    smtpd_tls_security_level = may
+    smtp_tls_note_starttls_offer = yes
+    smtpd_tls_loglevel = 1
+    smtpd_tls_received_header = yes
+
+Yukarıda mail kutusu formatımızı değiştirdik. Bunu yaptığımızda /home/username/Maildir dizini oluşturuldu. SMTP'ye SASL ile doğrulamayla bağlanmayı belirttik (SASL (saslauthd) satırları). tls komutları ile tls parametrelerimizi belirttik. Şimdi TLS şifrelemesi için dijital bir sertifika oluşturacağız. Aşağıdaki komutlar bunu yapacak, server.key adını değiştirebilirsiniz.
+
+    touch smtpd.key
+    chmod 600 smtpd.key
+    openssl genrsa 1024 > smtpd.key
+    openssl req -new -key smtpd.key -x509 -days 3650 -out smtpd.crt # has prompts
+    openssl req -new -x509 -extensions v3_ca -keyout cakey.pem -out cacert.pem -days 3650 # has prompts
+    sudo mv smtpd.key /etc/ssl/private/
+    sudo mv smtpd.crt /etc/ssl/certs/
+    sudo mv cakey.pem /etc/ssl/private/
+    sudo mv cacert.pem /etc/ssl/certs/
+
+
+Dosyamızı oluşturdaktan sonra postfix'e tls için bu sertifikayı kullanmasını belirtmemiz lazım. `postconf` komutu ile yarattığımız sertifikayı kullandırabiliriz. (server.key ismini kendi verdiğiniz isimle değiştirmeyi unutmayınız)
+
+    sudo postconf -e 'smtpd_tls_key_file = /etc/ssl/private/server.key'
+    sudo postconf -e 'smtpd_tls_cert_file = /etc/ssl/certs/server.crt'
+
+
+Şimdi  `/etc/postfix/master.cf` dosyasını açarak aşağıdaki parametrelerin başındaki `#` işaretini kaldırarak, bu parametreleri aktif hale getirmeliyiz. (# ile belirtilen satırlar etkin değiller)
+
+    submission inet n       -       -       -       -       smtpd
+    -o syslog_name=postfix/submission
+    -o smtpd_tls_security_level=encrypt
+    -o smtpd_sasl_auth_enable=yes
+    -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+    -o milter_macro_daemon_name=ORIGINATING
+    smtps     inet  n       -       n       -       -       smtpd
+    -o syslog_name=postfix/smtps
+    -o smtpd_tls_wrappermode=yes
+    -o smtpd_sasl_auth_enable=yes
+    -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+    -o milter_macro_daemon_name=ORIGINATING
+
+**Dovecot**
+Aşağıdaki komut ile dovecot SASL'i yükleyelim (`mail-stack-delivery` ile yükleme yaptıysanız bu satıra gerek olmayabilir ama komutu çalıştırmaktan zarar gelmez, yüklenmiş ise zaten yükle uyarısı verilecektir)
+SASL "Simple Authentication and Security Layer"'in kısaltması. Yani Basit Doğrulama ve Güvenlik Katmanı. RFC 4422 gereksinimlerine göre SASL-uyumlu olunabilmesi için gereki doğrulama mekanizma ve protokollerini içeriyor.
+
+    sudo apt-get install dovecot-common    
+
+Yükleme sırasında Evet, ve kendi domain adınızı kullanarak mail.domain.com diyebilirsiniz.
+
+`/etc/dovecot/conf.d/10-master.conf` adlı dosyaya aşağıdaki değişiklikleri eklemelisiniz (# Postfix smtp-auth satırını bulunuz):
+
+    # Postfix smtp-auth
+    unix_listener /var/spool/postfix/private/auth {
+    mode = 0660
+    user = postfix
+    group = postfix
+    }
+
+`/etc/dovecot/conf.d/10-auth.conf` dosyasında `auth_mechanisms = plain` satırını bulup `auth_mechanisms = plain login` ile değiştirin. Bu işlemleri yaptıktan sonra postfix dovecotu restart etmelisiniz.
+
+    sudo service postfix restart
+    sudo service dovecot restart
