@@ -231,6 +231,10 @@ Ayrıca attığınız maillerin spam filtresine takılmaması için domaininize 
 
      abc.com IN TXT "v=spf1 a mx ~all"
 
-Gmail'de okuduğunuz mailde, sağda ok tuşuna basıp çıkan menüden "Show Original"'ı seçip gelen mailin sade formatını görebilirsiniz. Burada aşağıdakine benzer bir kayıt görmeniz SPF kaydınızın olmadığına işarettir.
+Gmail'de okuduğunuz mailde `gmail couldn't verify that this message was sent by` benzeri bir uyarı görüyorsanız SP kaydınızı kontrol etmelisiniz. Sağda ok tuşuna basıp çıkan menüden "Show Original"'ı seçip gelen mailin sade formatını görebilirsiniz. Burada aşağıdakine benzer bir kayıt görmeniz SPF kaydınızın olmadığına işarettir.
 
     Received-SPF: neutral (google.com: 11.11.11.121 is neither permitted nor denied by best guess record for domain of deneme@abc.com) client-ip=11.11.11.121;
+
+Aşağıdaki gibi bir sonuç ise SPF kaydınızın olduğunu gösteriyor.
+
+    Received-SPF: pass (google.com: domain of deneme@abc.com designates 11.11.11.121 as permitted sender) client-ip=11.11.11.121;
