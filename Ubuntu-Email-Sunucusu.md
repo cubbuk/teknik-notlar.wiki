@@ -39,6 +39,31 @@ Kullanacağımız sunucu'ya Ubuntu 14.04 yüklü. Ubuntu Postfix ve Dovecot'un y
 ***
 
 ##Mail Sunucunuza Statik IP
+Mail sunucumuza statik bir ip adresini verebiliriz. Bunu yapmak için öncelik interfaces dosyasından sunucumuzun ip'sini öğrenelim:
+
+    sudo cat /etc/network/interfaces
+
+    # The loopback network interface
+    auto lo
+    iface lo inet loopback
+ 
+    # The primary network interface
+   auto eth0
+   iface eth0 inet static
+	address 37.187.73.39  #ip adresimiz
+	netmask 255.255.255.0
+	network 37.187.73.0
+	broadcast 37.187.73.255
+	gateway 37.187.73.254
+
+Aşağıdaki komut bize fully qualified domain name (fqdn: tam alan adını, deneme.abc.com örneği için deneme alt alan adı, abc.com da alan adıdır, deneme.abc.com ise fqdn'dir) gösterecek, bunun mail sunucumuzun domain'i olmasını istiyoruz.
+
+    hostname --fqdn
+
+Bunu yapabilmek için `/etc/hosts` dosyasında `/etc/network/interfaces` dosyasından öğrendiğimiz ip adresimize domain adımızı eşelştirmeliyiz:
+
+    sudo nano /etc/hosts
+    37.187.73.39     abc.com	ns11312.ip-37-187-73.ab	ns11312 #kullanacağınız domain adı bu listede en başta olmalı, bu durumda abc.com fqdn olacak
 
 ##Ubuntu Kurulum paketleri
 
