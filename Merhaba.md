@@ -1,0 +1,1 @@
+Bu wiki'de teknik olarak ihtiyaç duyduğum kurulumların tanımını yazacağım. Amacım kendime not düşmek, benzer işleri yaparken hatırlatma olması.
