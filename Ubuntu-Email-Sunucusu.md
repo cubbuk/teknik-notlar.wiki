@@ -227,3 +227,6 @@ Bunu 995,993,143 portları için de yapın veya `netstat -nl4` komutu ile dinlen
 Şu anda buradan attığınz mailler Gmail ve çoğu sunucu tarafından spam olarak gözükecektir. Ayrıca kendi sunucunuzda da hiçbir spam filtresi bulunmuyor. Spam filtresi eklemek için [bu linkte yazılanları uygulayınız](https://help.ubuntu.com/community/PostfixAmavisNew)
 
 Mail alabilmek için alan adınızın MX kayıtlarını kendi sunucunuza göre ayarlamanız gerektiğini unutmayın.
+Ayrıca attığınız maillerin spam filtresine takılmaması için domaininize SPF kaydını eklemeniz gerekiyor. Bunu yapabilmek için DNS ayarlarınıza TXT aşağıdakine benzer bir txt kaydı girmeniz gerekecek:
+
+     abc.com IN TXT "v=spf1 a mx ~all"
