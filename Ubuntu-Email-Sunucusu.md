@@ -3,7 +3,7 @@ Bu sayfada okuduğum makalelerden bilgileri Türkçe'ye çevirerek, Ubuntu 14.04
 * [Eksik bir yazı ama mail sunucusu için gereklilikleri güzel anlatıyor](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/) 
 * [Baştan sona bir çözüm](http://www.krizna.com/ubuntu/setup-mail-server-ubuntu-14-04/)
 * [Ubuntu Postfix Destek](https://help.ubuntu.com/community/Postfix)
-* [Detaylı bir anlatım](http://blogging.dragon.org.uk/installing-a-mailserver-on-ubuntu-14-04-lts-part-1/
+* [Detaylı bir anlatım](http://blogging.dragon.org.uk/installing-a-mailserver-on-ubuntu-14-04-lts-part-1)
 
 Email sunucusu için pek çok ayrı uygulamanın kurulup birbiriyle anlaşabilmesi gerekiyor. Bu parçaları tanıtmakla başlayalım:
 
