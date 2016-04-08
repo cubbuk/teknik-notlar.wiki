@@ -38,6 +38,8 @@ Kullanacağımız sunucu'ya Ubuntu 14.04 yüklü. Ubuntu Postfix ve Dovecot'un y
 
 ***
 
+##Mail Sunucunuza Statik IP
+
 ##Ubuntu Kurulum paketleri
 
 Öncelikle ihtiyaç duyduğumuz paketleri yüklememiz gerekiyor. Dovecot ve Postfix'i yükleyerek başlayalım, bu iki paketi beraber yükleyip birbirleriye bağlantısını yapan bir paket var, aşağıdaki komut bu paketi yükleyecek:
