@@ -1,6 +1,9 @@
 #Kendi email sunucunuzu kurmak
-Bu sayfada iki makaleden okuduğum bilgilere Türkçe'ye çevirerek, Ubuntu 14.04 sunucunda mail sunucusu nasıl kurulur bunu anlatmaya çalışacağım. Kullandığım iki makalenin linkleri için: [İlk Makale](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/) [İkinci Makale](http://www.krizna.com/ubuntu/setup-mail-server-ubuntu-14-04/) (1.makale yarım kalmış ama güzel bir özet içeriyor, sadece 2. makaleyi okuyarak da kurulum yapabilirsiniz)
-[Ubuntu Postfix Destek](https://help.ubuntu.com/community/Postfix).
+Bu sayfada okuduğum makalelerden bilgileri Türkçe'ye çevirerek, Ubuntu 14.04 sunucunda mail sunucusu nasıl kurulur bunu anlatmaya çalışacağım. Kullandığım makalelerin linkleri: 
+* [Eksik bir yazı ama mail sunucusu için gereklilikleri güzel anlatıyor](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/) 
+* [Baştan sona bir çözüm](http://www.krizna.com/ubuntu/setup-mail-server-ubuntu-14-04/)
+* [Ubuntu Postfix Destek](https://help.ubuntu.com/community/Postfix)
+* [Detaylı bir anlatım](http://blogging.dragon.org.uk/installing-a-mailserver-on-ubuntu-14-04-lts-part-1/
 
 Email sunucusu için pek çok ayrı uygulamanın kurulup birbiriyle anlaşabilmesi gerekiyor. Bu parçaları tanıtmakla başlayalım:
 
@@ -221,4 +224,6 @@ Bunu 995,993,143 portları için de yapın veya `netstat -nl4` komutu ile dinlen
 
 ![Kurulum](http://cdn.krizna.com/wp-content/uploads/2014/05/setup-mail-server-ubuntu-14-04-1.png)
 
-Şu anda buradan attığınzı mailler Gmail ve çoğu sunucu tarafından spam olarak gözükecektir. Ayrıca kendi sunucunuzda da hiçbir spam filtresi bulunmuyor. Spam filtresi eklemek için [bu linkte yazılanları uygulayınız](https://help.ubuntu.com/community/PostfixAmavisNew)
+Şu anda buradan attığınz mailler Gmail ve çoğu sunucu tarafından spam olarak gözükecektir. Ayrıca kendi sunucunuzda da hiçbir spam filtresi bulunmuyor. Spam filtresi eklemek için [bu linkte yazılanları uygulayınız](https://help.ubuntu.com/community/PostfixAmavisNew)
+
+Mail alabilmek için alan adınızın MX kayıtlarını kendi sunucunuza göre ayarlamanız gerektiğini unutmayın.
