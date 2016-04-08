@@ -1,1 +1,1 @@
-Bu wiki'de teknik olarak ihtiyaç duyduğum kurulumların tanımını yazacağım. Amacım kendime not düşmek, benzer işleri yaparken hatırlatma olması.
+Bu wiki'de programlama, sistem altyapısı hakkında uyguladığım teknikleri, öğrendiğim bilgileri ve tecrübelerimi paylaşacağım. Amacım benzer işleri yaparken dönüp bakabileceğim bir mecra olması. Bazen bir iş yaparken tam olarak ne yaptığımı anlamadan sonuca ulaşabiliyorum, buraya üzerinden geçtiğim adımları yazarak konuya hakimiyetimi de arttırmaya çalışıyor olacağım.
