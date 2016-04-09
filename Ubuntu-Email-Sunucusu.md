@@ -91,7 +91,12 @@ Yükleme sırasında Postfix sizi bir ekranla karşılayacaktır, burada `Intern
 * Adres uzatmak için hangi karakteri kullanacağınızı soruyor, + ile devam edebilirsiniz. (Bu sembole göre tanımladığınız mail adresinde +'dan önce kullandığınız adrese mail atılacaktır, yani deneme+neyazarsanyaz@abc.com mailleri deneme@abc.com'a gönderilecektir, bu sayede aynı mail kutusuna birden fazla adresle ulaşabilirsiniz )
 * Hangi internet protokolleri kullanılsın diye soracak? `all` hepsi diyerek geçebilirsiniz.
 
-**Dovecot ve Postfix bağlantısı
+Postfix'in konfigurasyon dosyası `/etc/postfix/main.cf`, ve ana dosyası da `/etc/postfix/master.cf`. Bu iki dosyayı kullanarak postfix ayarları yapılıyor, aklımızda bulunsun.
+
+
+***
+##Dovecot ve Postfix bağlantısı
+
 Biz yukarıda `mail-stack-delivery` paketini yükleyerek zaten Dovecot ve Postfix bağlantısını yaptık. Ama bu iki uygulamayı ayrı ayrı yüklediğinizde aşağıdaki bölümleri postfix'in konfigürasyon dosyası olan ` /etc/postfix/main.cf` dosyasına yüklemeniz gerekiyor. Postfix parametrelerini bu dosyası elle güncelleyerek veya `postconf` komutunu kullanarak değiştirebilirsiniz.
 Komut ile home_mailbox parametresini Maildir yapmak için (mail kutusu formatı default mbox, biz Maildir yapıyoruz): 
     
