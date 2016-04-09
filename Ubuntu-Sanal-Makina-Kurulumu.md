@@ -30,7 +30,7 @@ Kurulumunuzun başarılı olduğunu teyit etmek için aşağıdaki komutu çalı
      Id Name                 State
      ----------------------------------
 
-Aşağıdaki gibi bir sonuç alıyorsanız bir şeyi yanlış yapmış olabilirsiniz (libvirtd grubuna kullanıcınızı ekledikten sonra sunucudan çıkıp giriş yapmamış olabilirsiniz, burada kritik olan  /var/run/libvirt/libvirt-sock dizinine yazma hakkınız olup olmadığı)
+Aşağıdaki gibi bir sonuç alıyorsanız bir şeyi yanlış yapmış olabilirsiniz (libvirtd grubuna kullanıcınızı ekledikten sonra sunucudan çıkıp giriş yapmamış olabilirsiniz, burada kritik olan  `/var/run/libvirt/libvirt-sock` dizinine yazma hakkınız olup olmadığı)
     
     libvir: Remote error : Permission denied
     error: failed to connect to the hypervisor
@@ -40,12 +40,12 @@ Sock dosyasının aşağıdakine benzer bir izni olmalı
     $ sudo ls -la /var/run/libvirt/libvirt-sock
     srwxrwx--- 1 root libvirtd 0 2010-08-24 14:54 /var/run/libvirt/libvirt-sock
 
-Ayrıca /dev/kvm de doğru grupta olmalı, aşağıdakine benzer bir sonuç görüyorsanız:
+Ayrıca `/dev/kvm` de doğru grupta olmalı, aşağıdakine benzer bir sonuç görüyorsanız:
 
     $ ls -l /dev/kvm
     crw-rw----+ 1 root root 10, 232 Jul  8 22:04 /dev/kvm
     
-sanal makina yaratırken sorunla karşılaşabilirsiniz, cihazın grubunu kvm/libvirtd’ye çevirmelisiniz
+sanal makina yaratırken sorunla karşılaşabilirsiniz, cihazın grubunu `kvm/libvirtd`’ye çevirmelisiniz
     
     sudo chown root:libvirtd /dev/kvm //Sisteme tekrar giriş yapmalısınız bu komuttan sonra
 
@@ -94,26 +94,27 @@ Komutu çalıştırdığınızda libvirt verdiğiniz parametrelere uygun biçimd
     virsh
     list --all komutu ile kurulmuş bütün sanal makinaları listeleyebilirsiniz
 
-Makinanızın adını göreceksiniz, state’de shut-off görüyorsanız sanal makinanınız kapalı olduğu anlamına gelir, start deneme diyerek deneme isimli sanal makinanızı çalıştırabilir, shutdown deneme diyerek de kapatabilirsiniz.
+Makinanızın adını göreceksiniz, state’de `shut-off` görüyorsanız sanal makinanınız kapalı olduğu anlamına gelir, `start deneme` diyerek `deneme` isimli sanal makinanızı çalıştırabilir, `shutdown deneme` diyerek de kapatabilirsiniz.
 
      Id    Name                           State
     ----------------------------------------------------
      2     deneme                         running
 
-Burada önemli olan konu, bir sanal makina yarattınız ve bu makinanın configurasyon dosyasını güncelleyerek sanal makinanızın donanımını değiştirebilirsiniz. Bunun için edit komutunu kullanmanız gerekiyor. Sanal makinanınız configurasyonu xml formatında tutuluyor, bu dosyayı kaydetmek için virsh’den çıkıp aşağıdaki komutu çalıştırabilirsiniz.
+Burada önemli olan konu, yarattığınız sanal sunucunun configurasyon dosyasını güncelleyerek sanal sunucunuzun donanımını değiştirebilirsiniz. Bunun için `edit` komutunu kullanmanız gerekiyor. Sanal sunucunuzun configurasyonu xml formatında tutuluyor, bu dosyayı kaydetmek için virsh’den çıkıp aşağıdaki komutu çalıştırabilirsiniz.
 
     virsh dumpxml deneme > deneme_config.
 
-Şu anda sanal makinamızı kurduk ancak bu makinaya hangi local ip’nin atandığını bilmiyoruz. Bunu anlamak için konfigurasyon dosyasından sanal makinamıza atanmış olacan mac adresini öğreneceğiz: Aşağıdaki komut bize mac adresimizi belirtecektir:
+Şu anda sanal sunucumuzu kurduk ancak bu makinaya hangi local ip’nin atandığını bilmiyoruz. Bunu anlamak için konfigurasyon dosyasından sanal makinamıza atanmış olacan mac adresini öğreneceğiz: Aşağıdaki komut bize mac adresimizi belirtecektir:
 
     virsh dumpxml gitlab | grep mac
-Aşağıdakine benzer bir sonuç gelmeli ve mac satırında yazan adres bilgisini kullanarak makinamıza atanmış ip’yi öğreneceğiz.
+
+Aşağıdakine benzer bir sonuç gelmeli ve mac satırında yazan adres bilgisini kullanarak sunucumuza atanmış ip’yi öğreneceğiz.
 
     <partition>/machine</partition>
       <type arch='x86_64' machine='pc-i440fx-trusty'>hvm</type>
       <mac address='52:54:00:0c:19:20'/>
 
-Mac adresimizi arp sonucundan filtreleyerek (grep komutunu kullanarak, çıktı olarak gelen dizinden aranan metni filtreleyebiliriz, bu işleme kısaca greplemek diyeceğim) dhcp tarafından makinamıza atanan ip’yi öğrenmiş olacağız.
+Mac adresimizi `arp` (Address Resolution Protocol) sonucundan filtreleyerek (`grep` komutunu kullanarak, çıktı olarak gelen sonuçtan aranan metni filtreleyebiliriz, bu işleme kısaca greplemek diyeceğim) `dhcp` tarafından makinamıza atanan ip’yi öğrenmiş olacağız.
 
     sudo arp | grep 52:54:00:0c:19:20
     192.168.122.225          ether   52:54:00:0c:19:20   C                     virbr0
