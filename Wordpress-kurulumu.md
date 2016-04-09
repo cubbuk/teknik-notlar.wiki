@@ -183,7 +183,7 @@ Ayrıca `default` configi de iptal etmeliyiz:
 Şimdi nginx ve php sunucumuzu baştan başlatabiliriz:
 
     sudo service nginx restart
-    sudo service php5-fpm restart (php5-fpm yoksa indirmeniz gerekebilir sudo apt-get install php5)
+    sudo service php5-fpm restart (php5-fpm yoksa indirmeniz gerekebilir sudo apt-get install php5 php5-fpm)
 
 ***
 #Wordpress Erişimi
