@@ -4,6 +4,7 @@ Bu sayfada okuduğum makalelerden bilgileri Türkçe'ye çevirerek, Ubuntu 14.04
 * [Baştan sona bir çözüm](http://www.krizna.com/ubuntu/setup-mail-server-ubuntu-14-04/)
 * [Ubuntu Postfix Destek](https://help.ubuntu.com/community/Postfix)
 * [Detaylı bir anlatım](http://blogging.dragon.org.uk/installing-a-mailserver-on-ubuntu-14-04-lts-part-1)
+* [DKIM kaydı](https://www.exratione.com/2014/07/setting-up-spf-and-dkim-for-an-ubuntu-1404-mail-server/)
 
 Email sunucusu için pek çok ayrı uygulamanın kurulup birbiriyle anlaşabilmesi gerekiyor. Bu parçaları tanıtmakla başlayalım:
 
@@ -236,10 +237,67 @@ Ayrıca attığınız maillerin spam filtresine takılmaması için domaininize 
 
      abc.com IN TXT "v=spf1 a mx ~all"
 
-Gmail'de okuduğunuz mailde `gmail couldn't verify that this message was sent by` benzeri bir uyarı görüyorsanız SP kaydınızı kontrol etmelisiniz. Sağda ok tuşuna basıp çıkan menüden "Show Original"'ı seçip gelen mailin sade formatını görebilirsiniz. Burada aşağıdakine benzer bir kayıt görmeniz SPF kaydınızın olmadığına işarettir.
+***
+
+##SPF ve DKIM Kayıtları
+
+Gmail'de okuduğunuz mailde `gmail couldn't verify that this message was sent by` benzeri bir uyarı görüyorsanız SPF (Sender Policy Framework: alan adı sahibinin kendi alan adını kullanarak mail gönderebilecek sunucuları ve ip adreslerini belirttiği kayıtlar) kaydınızı kontrol etmelisiniz. Sağda ok tuşuna basıp çıkan menüden "Show Original"'ı seçip gelen mailin sade formatını görebilirsiniz. Burada aşağıdakine benzer bir kayıt görmeniz SPF kaydınızın olmadığına işarettir.
 
     Received-SPF: neutral (google.com: 11.11.11.121 is neither permitted nor denied by best guess record for domain of deneme@abc.com) client-ip=11.11.11.121;
 
 Aşağıdaki gibi bir sonuç ise SPF kaydınızın olduğunu gösteriyor.
 
     Received-SPF: pass (google.com: domain of deneme@abc.com designates 11.11.11.121 as permitted sender) client-ip=11.11.11.121;
+
+DKIM (DomainKeys Identified Mail: yarattığınız private / public key çiftinden private keyi kullanarak gönderdiğiniz mailleri imzalayorsunuz, public keyinizi de DNS'e kayıt olarak ekliyorsunuz. Bu sayede sizin sunucunuzdan gelen maillerin sizden gelip gelmediği DNS kaydınızdan edinilen public keyiniz kullanılarak kontrol edilebiliyor. Bu sayede Gönderen olarak sizin mail domaininizi kullanan sahte mailleri durdurabiliyorsunuz.) için biraz daha uğraşmamız gerekecek. Öncelikle gerekli paketleri yükleyelim:
+
+    
+    sudo apt-get install opendkim opendkim-tools
+
+Yüklemeden sonra `/etc/opendkim.conf` dosyasına aşağıdaki bölümü ekleyin. Burada deneme.com yerine kendi alan adınızı yazmalısınız. Private key oluştururken kullandığınız metni Selector alanına koymalısınız, burada `dkim` kullanıldı.
+
+    Domain    deneme.com
+    KeyFile    /etc/postfix/dkim.key
+    Selector  dkim
+    SOCKET    inet:8891@localhost
+
+Aşağıdaki kaydı `/etc/default/opendkim` dosyasına ekleyelim:
+
+    SOCKET="inet:8891@localhost"
+
+`postfix`'in DKIMi kullanması için `/etc/postfix/main.cf` dosyasına aşağıdaki kayıtları ekleyelim
+
+    # DKIM
+    # --------------------------------------
+    milter_default_action = accept
+    milter_protocol = 2
+    smtpd_milters = inet:localhost:8891
+    non_smtpd_milters = inet:localhost:8891
+
+Son olarak `/etc/postfix/master.cf` dosyasında `receive_override_options` satırına `no_milters` parametresini de eklemelisiniz. Bu sayede giden maile birden fazla imza konmasını önlemiş oluyoruz:
+
+    -o receive_override_options=no_header_body_checks,no_unknown_recipient_checks,no_milters
+
+Şimdi giden mailleri imzalayacağımız private keyimizi oluşturabiliriz. Aşağıdaki komutta `dkim` `/etc/opendkim.conf` dosyasında `Selector` alanında kullandığımız kelime, istediğiniz kelimeyle değiştirebilirsiniz sadece `/etc/opendkim.conf` dosyasında da gerekli değişikliği yapmayı unutmayın. Bu işlem sonucunda `dkim.private` ve `dkim.txt` olarak iki dosya oluşacaktır. İlki RSA özel keyiniz, ikincisi DSN kayıtlarınıza ekleyeceğiniz bilgiyi tutan kısım.
+
+    opendkim-genkey -t -s dkim -d deneme.com
+
+    mv dkim.private /etc/postfix/dkim.key
+
+Şidmi postfix ve dkimi tekrar çalıştırıp, yaptığımız değişiklikler sonucu gönderdiğimiz mailleri imzalamaya başlayacağız:
+
+    service opendkim start
+    service postfix restart
+
+Sırada DNS kaydı var: Bu işlem DNS'i nasıl yönettiğinize göre farklılık gösterebilir. `dkim.txt` dosyasında yaratmanız gereken TXT kaydı mevcut. dkim._domainkey kullanmanız gereken alt alan adı, k alanı şifreleme türü, t test için kullanıp kullanmadığınızı belirten bir alan bu kısmı TXT kaydınızdan çıkartmalısınız, p ise public keyiniz. GoDaddy için benim kullandığım şuna benzer bir key oldu.
+
+     "k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDXb5hoPnqfFSX6uH/FosU2E4FUFaKTVOEhO2miotPx9jPvkcoZGdCPY13CJi9ZNt+PxX94u2PpYhozNIE9wFJAxKQjtmQ5v8A5f0HrVuXW3bP4XUq4mY7Wwed1A17akN+qVA3Rj3CHlRHE31WQr9yl3VaZksz52FhDXTipOJtQvwIDAQAB"
+
+Burada güvenlik açısından dikkat etmeniz gereken konu private keyinizi kaybetmemeniz, aksi takdirde bunu ele geçiren kimseler sizin domaininizi kullanarak gönderen adresini sizin alan adınızmış gibi kullanabilirler.
+
+Eğer aynı mail sunucunuzdan birden fazla alan adını yönetiyorsanız, `opendkim.conf` dosyasında domain keyine * koymalısınız:
+
+    Domain    *
+    KeyFile    /etc/postfix/dkim.key
+    Selector    dkim
+    SOCKET    inet:8891@localhost
