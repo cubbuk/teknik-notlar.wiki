@@ -289,7 +289,7 @@ Son olarak `/etc/postfix/master.cf` dosyasında `receive_override_options` satı
     service opendkim start
     service postfix restart
 
-Sırada DNS kaydı var: Bu işlem DNS'i nasıl yönettiğinize göre farklılık gösterebilir. `dkim.txt` dosyasında yaratmanız gereken TXT kaydı mevcut. dkim._domainkey kullanmanız gereken alt alan adı, k alanı şifreleme türü, t test için kullanıp kullanmadığınızı belirten bir alan bu kısmı TXT kaydınızdan çıkartmalısınız, p ise public keyiniz. GoDaddy için benim kullandığım şuna benzer bir key oldu.
+Sırada DNS kaydı var: Bu işlem DNS'i nasıl yönettiğinize göre farklılık gösterebilir. `dkim.txt` dosyasında yaratmanız gereken TXT kaydı mevcut. dkim._domainkey kullanmanız gereken alt alan adı, k alanı şifreleme türü, t test için kullanıp kullanmadığınızı belirten bir alan bu kısmı TXT kaydınızdan çıkartmalısınız, p ise public keyiniz. GoDaddy için host adına `dkim._domainkey`, value alanına da aşağıdaki kısma benzer bir kayıt koymalısınız.
 
      "k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDXb5hoPnqfFSX6uH/FosU2E4FUFaKTVOEhO2miotPx9jPvkcoZGdCPY13CJi9ZNt+PxX94u2PpYhozNIE9wFJAxKQjtmQ5v8A5f0HrVuXW3bP4XUq4mY7Wwed1A17akN+qVA3Rj3CHlRHE31WQr9yl3VaZksz52FhDXTipOJtQvwIDAQAB"
 
