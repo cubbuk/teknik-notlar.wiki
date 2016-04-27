@@ -186,6 +186,7 @@ Yükleme sırasında Evet, ve kendi domain adınızı kullanarak mail.domain.com
 
 
 Şimdi `ehlo abc.com` (kendi domain isminizle denemelisiniz) komutunda aşağıdaki sonucu almalısınız. 
+
     --------
     250-STARTTLS
     250-AUTH PLAIN LOGIN
