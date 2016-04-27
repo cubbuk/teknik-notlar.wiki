@@ -31,7 +31,7 @@ Kullanacağımız sunucu'ya Ubuntu 14.04 yüklü. Ubuntu Postfix ve Dovecot'un y
 **İhtiyaç duyacağımız araçlar:**
 
 * Postfix, email gönderip almak için
-* Dovecot, IMAP için
+* Dovecot kullanıcı dizinine postaları çekmek için
 * SpamAssassin spam maillerden kurtulmak için [Ubuntu için](https://help.ubuntu.com/community/PostfixAmavisNew)
 * ClamAV virüslerden korunmak için
 * Sieve, mail filtresi ve kurallar tanımlamak için
