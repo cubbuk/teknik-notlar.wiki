@@ -1,12 +1,13 @@
 #Kendi email sunucunuzu kurmak
-Bu sayfada okuduğum makalelerden bilgileri Türkçe'ye çevirerek, Ubuntu 14.04 sunucunda mail sunucusu nasıl kurulur bunu anlatmaya çalışacağım. Kullandığım makalelerin linkleri: 
+Bu yazıda okuduğum makalelerden edindiğim bilgileri Türkçe'ye çevirerek, Ubuntu 14.04 sunucusunda mail sunucusun nasıl kurulacağını anlatmaya çalışacağım. Kullandığım makalelerin linkleri: 
+
 * [Eksik bir yazı ama mail sunucusu için gereklilikleri güzel anlatıyor](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/) 
 * [Baştan sona bir çözüm](http://www.krizna.com/ubuntu/setup-mail-server-ubuntu-14-04/)
 * [Ubuntu Postfix Destek](https://help.ubuntu.com/community/Postfix)
 * [Detaylı bir anlatım](http://blogging.dragon.org.uk/installing-a-mailserver-on-ubuntu-14-04-lts-part-1)
 * [DKIM kaydı](https://www.exratione.com/2014/07/setting-up-spf-and-dkim-for-an-ubuntu-1404-mail-server/)
 
-Email sunucusu için pek çok ayrı uygulamanın kurulup birbiriyle anlaşabilmesi gerekiyor. Bu parçaları tanıtmakla başlayalım:
+Email sunucusu için pek çok ayrı uygulamanın kurulup birbiriyle anlaşabilmesi gerekiyor. Bu parçaları tanıyalım:
 
 * MUA: Mail User Agent: Son kullanıcının maillerini görmek için kullandığı uygulamardır. Thunderbird, Outlook örneklerden birkaçıdır.
 
@@ -15,11 +16,9 @@ Email sunucusu için pek çok ayrı uygulamanın kurulup birbiriyle anlaşabilme
 * MDA: Mail Delivery Agent. Email istemcinizle email sunucunuz arasındaki mailleri senkronize eden uygulama MDA'dir. Mail sunucunuzdan mailleri alıp kullanıcın posta kutusuna kaydeder. Bu işlem için en çok kullanılan iki protokol POP ve IMAP'dir. Burada MDA için Dovecot'ı kullanacağız. Postfix ve Dovecot bu wiki'de bilgilerini kullandığım makalede söylendiğine göre iyi bir ikili oluyor. MTA'nin aksine bu parça mailleri çekmeyi almayı sağlar.
 [1. Makale](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/)
 
-Bu noktada IMAP (Internet Message Access Protocol - İnternet Mesaj Erişim Protokolü) ve POP (Post Office Protocol - Ofis sonrası Protokolü) arasında ne fark var diye sorabilirsiniz: Kısaca söylemek gerekise IMAP daha iyi olan ve tavsiye edilen yöntemdir. Emaillerinizi birden fazla cihazdan kontrol etmek istediğinizde (ev bilgisayarınızdan, ofisten, telefonunuzdan) IMAP'ı kullanmanız gerekir. Bütün cihazlarınıza senkronizasyonu sağlayacaktır. POP3 ise sunucudan aldığı emailleri tek bir bilgisayara senkronize ettikten sonra ana sunucudan mailleri siler, bu sebeple başka bir istemciden maillerinizi kontrol ettiğinizde maillerinizi bulamayabilirsiniz. Bu sebeple IMAP çok daha kullanışlı ve etkili bir protokol. POP3'ün avantajı mailleri sildiği için sunucuda yer sorunu yaşanmaz.
+Bu noktada IMAP (Internet Message Access Protocol - İnternet Mesaj Erişim Protokolü) ve POP (Post Office Protocol - Ofis sonrası Protokolü) arasında ne fark var diye sorabilirsiniz: Kısaca söylemek gerekise IMAP daha iyi olan ve tavsiye edilen yöntemdir. Emaillerinizi birden fazla cihazdan kontrol etmek istediğinizde (ev bilgisayarınızdan, ofisten, telefonunuzdan) IMAP'ı kullanmanız gerekir. Bütün cihazlarınıza senkronizasyonu sağlayacaktır. POP3 ise sunucudan aldığı emailleri tek bir bilgisayara senkronize ettikten sonra sunucudan mailleri siler, bu sebeple başka bir istemciden maillerinizi kontrol ettiğinizde maillerinizi bulamayabilirsiniz. Bu sebeple IMAP çok daha kullanışlı bir protokol. POP3'ün avantajı mailleri sildiği için sunucuda yer sorunu yaşatmıyor oluşudur.
 
 İnternet üzerinden email göndermek için kullanılan standard protokol SMTP'dir (Simple Mail Transfer Protocol - Basit Mail Transfer Protokolü).
- 
-
 
 ***
 
@@ -43,7 +42,7 @@ Kullanacağımız sunucu'ya Ubuntu 14.04 yüklü. Ubuntu Postfix ve Dovecot'un y
 ***
 
 ##Mail Sunucunuza Statik IP
-Mail sunucumuza statik bir ip adresini verebiliriz. Bunu yapmak için öncelik interfaces dosyasından sunucumuzun ip'sini öğrenelim:
+Mail sunucumuza statik bir ip adresini verebiliriz. Bunu yapmak için öncelikle `interfaces` dosyasından sunucumuzun ip'sini öğrenelim:
 
     sudo cat /etc/network/interfaces
 
@@ -209,7 +208,7 @@ Aşağıdaki komut ile dovecot ve gereksinimlerini yükleyin.
 
 Şimdi de `/etc/dovecot/conf.d/10-ssl.conf` dosyasında `ssl = yes` satırından # işaretini kaldıraradak SSL'i aktif hale getirin. 
 
-Şimdi dovecot'u restart ederek güncellemeleriniz aktive edin.
+Şimdi dovecot'u restart ederek güncellemelerinizi aktive edin.
 
     sudo service dovecot restart
 
