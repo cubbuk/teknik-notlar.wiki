@@ -1,4 +1,5 @@
-#Kendi email sunucunuzu kurmak
+#Email Sunucusu Kurulumu
+
 Bu yazıda okuduğum makalelerden edindiğim bilgileri Türkçe'ye çevirerek, Ubuntu 14.04 sunucusunda mail sunucusun nasıl kurulacağını anlatmaya çalışacağım. Kullandığım makalelerin linkleri: 
 
 * [Eksik bir yazı ama mail sunucusu için gereklilikleri güzel anlatıyor](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/) 
