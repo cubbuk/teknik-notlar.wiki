@@ -178,11 +178,11 @@ Yükleme sırasında Evet, ve kendi domain adınızı kullanarak mail.domain.com
 
 Şimdi SMTP-AUTH and smtp/pop3 port erişimlerini kontrol edeceğiz, aşağıdaki komutu yazıp alttaki sonucu almalısınız (quit yazıp Enter'a basarak çıkabilirsiniz):
 
-    telnet mail.krizna.com smtp
+    telnet abc.com smtp
     Trying 127.0.0.1...
     Connected to localhost.
     Escape character is '^]'.
-    220 mail.kriznaa.com ESMTP Postfix (Ubuntu)
+    220 abc.com ESMTP Postfix (Ubuntu)
 
 
 Şimdi `ehlo abc.com` (kendi domain isminizle denemelisiniz) komutunda aşağıdaki sonucu almalısınız. 
