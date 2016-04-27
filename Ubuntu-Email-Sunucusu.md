@@ -47,14 +47,14 @@ Mail sunucumuza statik bir ip adresini verebiliriz. Bunu yapmak için öncelikle
 
     sudo cat /etc/network/interfaces
 
-    # The loopback network interface
+    #The loopback network interface
     auto lo
     iface lo inet loopback
  
-    # The primary network interface
-   auto eth0
-   iface eth0 inet static
-	address 37.187.73.39  #ip adresimiz
+    #The primary network interface
+    auto eth0
+    iface eth0 inet static
+        address 37.187.73.39  #ip adresimiz
 	netmask 255.255.255.0
 	network 37.187.73.0
 	broadcast 37.187.73.255
