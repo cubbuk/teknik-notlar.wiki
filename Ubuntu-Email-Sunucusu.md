@@ -1,6 +1,6 @@
 #Email Sunucusu Kurulumu
 
-Bu yazıda okuduğum makalelerden edindiğim bilgileri Türkçe'ye çevirerek, Ubuntu 14.04 sunucusunda mail sunucusun nasıl kurulacağını anlatmaya çalışacağım. Kullandığım makalelerin linkleri: 
+Bu yazıda okuduğum makalelerden edindiğim bilgileri Türkçe'ye çevirerek, Ubuntu 14.04 sunucusunda mail sunucusunun nasıl kurulacağını anlatmaya çalışacağım. Kullandığım makalelerin linkleri: 
 
 * [Eksik bir yazı ama mail sunucusu için gereklilikleri güzel anlatıyor](http://arstechnica.com/information-technology/2014/02/how-to-run-your-own-e-mail-server-with-your-own-domain-part-1/2/) 
 * [Baştan sona bir çözüm](http://www.krizna.com/ubuntu/setup-mail-server-ubuntu-14-04/)
@@ -236,7 +236,7 @@ Bunu 995,993,143 portları için de yapın veya `netstat -nl4` komutu ile dinlen
 Mail alabilmek için alan adınızın MX kayıtlarını kendi sunucunuza göre ayarlamanız gerektiğini unutmayın.
 Ayrıca attığınız maillerin spam filtresine takılmaması için domaininize SPF ([Sender Policy Framework (SPF)](https://en.wikipedia.org/wiki/Sender_Policy_Framework) modern email sunucuları gelen mailin DNS kayıtlarından gelen mailin teyit edilmiş olup olmadığını kontrol ederek gelen maili kabul ediyorlar) kaydını eklemeniz gerekiyor. Bunu yapabilmek için DNS ayarlarınıza TXT aşağıdakine benzer bir txt kaydı girmeniz gerekecek:
 
-     abc.com IN TXT "v=spf1 a mx ~all"
+     abc.com IN TXT "v=spf1 a mx ptr ~all"
 
 ***
 
