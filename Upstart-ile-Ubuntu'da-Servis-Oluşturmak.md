@@ -4,7 +4,7 @@ Upstart sistem ayağa kalkarken çalışması veya sistem kapanırken kapatılma
 
 Upstart servisleri `/etc/init/` dizini altında listeleniyor. Yeni bir servis tanımı yapmak için buraya `servis-adi.conf` formatında bir dosya eklenmeli. Dosya `.conf` uzantılı olmalıdır ve dosya adı servisinizin de adıdır. Dosyada kullanılan bazı anahtar kelimeler aracılığıyla servisimizin ne zaman çalışacağını, çalışmadan önce veya çalıştıktan sonra ne yapabileceğimizi belirtebiliriz. Her dosyada ya `exec` ya da `script` bölümü olmak zorundadır. Bu anahtar kelimeler ile işin hangi uygulamayı çalıştıracağını belirtmiş oluruz. `exec` dosya sisteminde bulunan uygulamanın dizini belirtip, bu uygulamaya parametre vermemizi sağlar. Örnek olarak node için aşağıdaki komutu kullanabiliriz.
 
-   exec /user/bin/node
+    exec /user/bin/node
 
 `script`'i kullanarak `shell-script`i çalıştırabiliriz.
 
