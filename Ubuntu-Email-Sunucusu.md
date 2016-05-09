@@ -240,7 +240,9 @@ Ayrıca attığınız maillerin spam filtresine takılmaması için domaininize 
 
 ***
 
-##SPF ve DKIM Kayıtları
+Mail grubu oluşturmak için `/etc/alias` dizinini güncellemelisiniz. Bu dosyaya aşağıdaki gibi bir satır ekleyip, `postalias /etc/aliases` komutunu çalıştırdıktan sonra `postfix reload` komutunu çalıştırarak mail grubunuzu deneyebilirsiniz.
+
+     grupadi: deneme1@abc.com
 
 Gmail'de okuduğunuz mailde `gmail couldn't verify that this message was sent by` benzeri bir uyarı görüyorsanız SPF (Sender Policy Framework: alan adı sahibinin kendi alan adını kullanarak mail gönderebilecek sunucuları ve ip adreslerini belirttiği kayıtlar) kaydınızı kontrol etmelisiniz. Sağda ok tuşuna basıp çıkan menüden "Show Original"'ı seçip gelen mailin sade formatını görebilirsiniz. Burada aşağıdakine benzer bir kayıt görmeniz SPF kaydınızın olmadığına işarettir.
 
