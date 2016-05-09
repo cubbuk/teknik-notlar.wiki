@@ -231,6 +231,10 @@ Bunu 995,993,143 portları için de yapın veya `netstat -nl4` komutu ile dinlen
 
 ![Kurulum](http://cdn.krizna.com/wp-content/uploads/2014/05/setup-mail-server-ubuntu-14-04-1.png)
 
+Mail grubu oluşturmak için `/etc/alias` dizinini güncellemelisiniz. Bu dosyaya aşağıdaki gibi bir satır ekleyip, `postalias /etc/aliases` komutunu çalıştırdıktan sonra `postfix reload` komutunu çalıştırarak mail grubunuzu deneyebilirsiniz.
+
+     grupadi: deneme1@abc.com
+
 Şu anda buradan attığınz mailler Gmail ve çoğu sunucu tarafından spam olarak gözükecektir. Ayrıca kendi sunucunuzda da hiçbir spam filtresi bulunmuyor. Spam filtresi eklemek için [bu linkte yazılanları uygulayınız](https://help.ubuntu.com/community/PostfixAmavisNew)
 
 Mail alabilmek için alan adınızın MX kayıtlarını kendi sunucunuza göre ayarlamanız gerektiğini unutmayın.
@@ -239,10 +243,6 @@ Ayrıca attığınız maillerin spam filtresine takılmaması için domaininize 
      abc.com IN TXT "v=spf1 a mx ptr ~all"
 
 ***
-
-Mail grubu oluşturmak için `/etc/alias` dizinini güncellemelisiniz. Bu dosyaya aşağıdaki gibi bir satır ekleyip, `postalias /etc/aliases` komutunu çalıştırdıktan sonra `postfix reload` komutunu çalıştırarak mail grubunuzu deneyebilirsiniz.
-
-     grupadi: deneme1@abc.com
 
 Gmail'de okuduğunuz mailde `gmail couldn't verify that this message was sent by` benzeri bir uyarı görüyorsanız SPF (Sender Policy Framework: alan adı sahibinin kendi alan adını kullanarak mail gönderebilecek sunucuları ve ip adreslerini belirttiği kayıtlar) kaydınızı kontrol etmelisiniz. Sağda ok tuşuna basıp çıkan menüden "Show Original"'ı seçip gelen mailin sade formatını görebilirsiniz. Burada aşağıdakine benzer bir kayıt görmeniz SPF kaydınızın olmadığına işarettir.
 
