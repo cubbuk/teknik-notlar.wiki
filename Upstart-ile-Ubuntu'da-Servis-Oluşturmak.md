@@ -31,7 +31,7 @@ Aşağıda `node-uygulamam` adlı bir servis tanımı yapacağım. Bu tanımı `
 
     #deneme kullanıcısı ile /home/deneme/node-uygulamam/server.js dosyasını çalıştırıyor ve uygulamanın çıktısını /var/log/node-uygulamam/ dizininde çalışma saatine göre dosyalara atıyor.
     script
-        exec sudo -u deneme NODE_ENV=dev /usr/bin/node /home/deneme/node-uygulamam/server.js >> /var/log/node-uygulamam/$(date +%Y%m%d_%H%M%S).log 2>&1
+        exec -u deneme NODE_ENV=dev /usr/bin/node /home/deneme/node-uygulamam/server.js >> /var/log/node-uygulamam/$(date +%Y%m%d_%H%M%S).log 2>&1
     end script
 
     #uygulama çalıştıktan sonra belirtilen mail adresine mail atıyor, mail adresleri arasında boşluk bırarak birden fazla mail adresine mail atabilirsiniz
