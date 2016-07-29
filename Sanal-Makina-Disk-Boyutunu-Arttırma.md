@@ -1,0 +1,1 @@
+http://www.randomhacks.co.uk/how-to-resize-a-qcow2-harddrive-images/
