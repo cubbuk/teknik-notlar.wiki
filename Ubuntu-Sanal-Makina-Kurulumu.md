@@ -108,6 +108,15 @@ Aynı zamanda sanal makinanızın kalıcı olması için `define` komutunu kulla
 
     virsh define deneme
 
+Aynı zamanda ana makina açıldığında sanal sunucunuzun otomatik olarak açılmasını istiyorsanız `autostart` komutu ile vm domainini işaretlemelisiniz.
+
+    virsh autostart deneme
+
+`list --autostart` komutu ile de otomatik açılacak olan sanal makinaları listeleyebilirsiniz
+
+    virsh list --autostart
+
+
 Şu anda sanal sunucumuzu kurduk ancak bu makinaya hangi local ip’nin atandığını bilmiyoruz. Bunu anlamak için konfigurasyon dosyasından sanal makinamıza atanmış olacan mac adresini öğreneceğiz: Aşağıdaki komut bize mac adresimizi belirtecektir:
 
     virsh dumpxml gitlab | grep mac
