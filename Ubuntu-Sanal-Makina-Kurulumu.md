@@ -104,6 +104,10 @@ Burada önemli olan konu, yarattığınız sanal sunucunun configurasyon dosyas�
 
     virsh dumpxml deneme > deneme_config.
 
+Aynı zamanda sanal makinanızın kalıcı olması için `define` komutunu kullanmalısınız, bu sayede ana makina kapanıp açıldığında dahi sanal makina tanımınız kalacaktır.
+
+    virsh define deneme
+
 Şu anda sanal sunucumuzu kurduk ancak bu makinaya hangi local ip’nin atandığını bilmiyoruz. Bunu anlamak için konfigurasyon dosyasından sanal makinamıza atanmış olacan mac adresini öğreneceğiz: Aşağıdaki komut bize mac adresimizi belirtecektir:
 
     virsh dumpxml gitlab | grep mac
