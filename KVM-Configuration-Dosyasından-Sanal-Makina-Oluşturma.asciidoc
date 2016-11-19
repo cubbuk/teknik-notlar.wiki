@@ -5,3 +5,11 @@
 bu dosyayı kullanarak yeni bir sanal makinayı oluşturabiliriz. Sanal makinayı başka bir makinaya taşırken, bu config dosyasını ve sanal makinasının veri dosyasını  (`qcow` formatında olabilir) `scp` ile sanal makinaya taşıyıp, aşağıdaki komutu kullanarak aynı sanal makinayı başka bir sunucuda da oluşturabiliriz.
 
     virsh create guest.xml
+
+Domaini kalıcı kılmak için
+
+    virsh define guest
+
+Sunucu yeniden başlatıldığında otomatik olarak çalıştırmak için
+    
+    virsh autostart guest
